@@ -1,0 +1,54 @@
+{
+  "name": "@vitrine/webview",
+  "version": "0.0.0",
+  "description": "Shared Vitrine preview chrome (PreviewHarness), host/iframe protocol, and the <preview> block transform, consumed by both rendering backends.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./PreviewHarness.vue": "./src/PreviewHarness.vue",
+    "./style.css": "./src/style.css",
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    },
+    "./preview-block": {
+      "types": "./dist/preview-block.d.ts",
+      "import": "./dist/preview-block.js"
+    },
+    "./vite-preview-block": {
+      "types": "./dist/vite-preview-block.d.ts",
+      "import": "./dist/vite-preview-block.js"
+    },
+    "./volar": {
+      "types": "./dist/volar-preview-block.d.ts",
+      "import": "./dist/volar-preview-block.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "vite": "catalog:",
+    "vue": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "vite": { "optional": true }
+  },
+  "dependencies": {
+    "@vue/compiler-sfc": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "vite": { "optional": true },
+    "@vue/language-core": { "optional": true }
+  },
+  "devDependencies": {
+    "@vue/language-core": "^2.2.0",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "^2.2.0"
+  }
+}

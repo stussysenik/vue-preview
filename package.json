@@ -1,0 +1,19 @@
+{
+  "name": "vitrine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SwiftUI-Preview-style isolated component preview for Vue & Nuxt, inside your editor.",
+  "packageManager": "pnpm@10.33.0",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/*\" run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "pnpm -r --filter \"./packages/*\" run typecheck",
+    "validate": "node scripts/validate-spec.mjs"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,75 @@
+:root {
+  --vitrine-bg-light: #ffffff;
+  --vitrine-bg-dark: #1e1e1e;
+  --vitrine-fg-muted: #8a8a8a;
+}
+
+html,
+body,
+#vitrine-app {
+  margin: 0;
+  height: 100%;
+}
+
+.vitrine-harness {
+  min-height: 100vh;
+  display: flex;
+  box-sizing: border-box;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.vitrine-harness[data-bg='light'] {
+  background: var(--vitrine-bg-light);
+  color: #111;
+}
+.vitrine-harness[data-bg='dark'] {
+  background: var(--vitrine-bg-dark);
+  color: #eee;
+}
+
+.vitrine-harness[data-layout='center'] {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.vitrine-harness[data-layout='fill'] {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+}
+
+.vitrine-stage {
+  max-width: 100%;
+}
+.vitrine-harness[data-layout='fill'] .vitrine-stage {
+  flex: 1;
+}
+
+.vitrine-needs-props {
+  max-width: 360px;
+  padding: 20px 24px;
+  border: 1px dashed var(--vitrine-fg-muted);
+  border-radius: 10px;
+  color: var(--vitrine-fg-muted);
+  text-align: left;
+}
+.vitrine-needs-props__title {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.vitrine-needs-props__hint {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.vitrine-needs-props__list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+.vitrine-needs-props code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}

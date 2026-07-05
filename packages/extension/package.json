@@ -1,0 +1,96 @@
+{
+  "name": "vitrine",
+  "displayName": "Vitrine — Vue/Nuxt Component Preview",
+  "description": "SwiftUI-Preview-style isolated preview for Vue & Nuxt components, inline in your editor.",
+  "version": "0.0.0",
+  "publisher": "vitrine",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": ["Visualization", "Other"],
+  "main": "./dist/extension.cjs",
+  "icon": "media/icon.png",
+  "activationEvents": ["onLanguage:vue"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "vitrine.openPreview",
+        "title": "Vitrine: Open Component Preview",
+        "category": "Vitrine",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "vitrine.openPreviewToSide",
+        "title": "Vitrine: Open Component Preview to the Side",
+        "category": "Vitrine",
+        "icon": "$(open-preview)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "vitrine.openPreviewToSide",
+          "when": "resourceLangId == vue",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "vitrine.openPreviewToSide",
+          "when": "resourceLangId == vue",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "vitrine.openPreview",
+          "when": "resourceLangId == vue"
+        },
+        {
+          "command": "vitrine.openPreviewToSide",
+          "when": "resourceLangId == vue"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "vitrine.openPreviewToSide",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "resourceLangId == vue && editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Vitrine",
+      "properties": {
+        "vitrine.nuxtDevServerUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "Base URL of your running `nuxi dev` server (used by the Nuxt backend)."
+        },
+        "vitrine.vitePort": {
+          "type": "number",
+          "default": 0,
+          "description": "Port for the spawned Vite preview server. 0 picks a free port."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsdown && node scripts/copy-webview.mjs",
+    "package": "vsce package --no-dependencies",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vitrine/webview": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/vscode": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

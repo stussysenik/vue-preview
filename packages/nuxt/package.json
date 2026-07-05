@@ -1,0 +1,33 @@
+{
+  "name": "@vitrine/nuxt",
+  "version": "0.0.0",
+  "description": "Vitrine rendering backend for Nuxt — renders any component in isolation with full Nuxt runtime context (auto-imports, composables, app context) during `nuxi dev`.",
+  "type": "module",
+  "main": "./dist/module.mjs",
+  "types": "./dist/types.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/types.d.mts",
+      "import": "./dist/module.mjs"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "nuxt-module-build build",
+    "dev:prepare": "nuxt-module-build build --stub",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@nuxt/kit": "catalog:",
+    "@vitrine/webview": "workspace:*",
+    "consola": "^3.3.0"
+  },
+  "devDependencies": {
+    "@nuxt/module-builder": "^0.8.4",
+    "@nuxt/schema": "catalog:",
+    "@types/node": "catalog:",
+    "nuxt": "^3.15.0",
+    "typescript": "catalog:",
+    "vue": "catalog:"
+  }
+}

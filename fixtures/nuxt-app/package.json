@@ -1,0 +1,14 @@
+{
+  "name": "@vitrine-fixture/nuxt-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxi dev",
+    "build": "nuxi build"
+  },
+  "dependencies": {
+    "@vitrine/nuxt": "workspace:*",
+    "nuxt": "^3.15.0",
+    "vue": "catalog:"
+  }
+}

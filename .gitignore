@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.vsix
+.nuxt/
+.output/
+*.tsbuildinfo
+coverage/
+.DS_Store
